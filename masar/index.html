@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>مسار · تجربة الزائر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a shipped government-grade travel product — calm, exact, trustworthy.
+   IDEA: a passport entry stamp: one approval, stamped once, honoured everywhere.
+   PICTURE: the working prototype itself — the visitor's phone beside the partner's console, live and in sync.
+   COLOUR and TYPE: Masar purple dominant, navy ink, one orange accent, lavender ground; IBM Plex Sans Arabic.
+   LAYOUT: modest title, then phone + console as the first screen; journey tracker; three facts; footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3f8,#110f18);--card:light-dark(#ffffff,#1c1927);--ink:light-dark(#1b2b4b,#eceaf5);
+--mut:light-dark(#6b7385,#a29fb6);--line:light-dark(#dcd8e6,#2f2b40);--pur:light-dark(#5a2e8c,#a77fe0);
+--purbg:light-dark(#efeaf6,#262039);--or:#e8682c;--orbg:light-dark(#fcede5,#33201a);--ok:light-dark(#18805a,#4fd19c);--okbg:light-dark(#e3f4ec,#14291f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 18px}
+button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;padding-block:18px;background:var(--pur);color:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px}
+.tag{font-size:13px;background:rgba(255,255,255,.14);padding:4px 12px;border-radius:99px}
+.hero{background:var(--pur);color:#fff;padding-top:8px;padding-bottom:0}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+.lead{margin:0 0 26px;color:#e6dcf3;max-width:62ch}
+.stage{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start;transform:translateY(40px)}
+.phone{background:#0e0b16;border-radius:46px;padding:12px;box-shadow:0 30px 60px -20px rgba(20,10,40,.55)}
+.screen{background:var(--card);color:var(--ink);border-radius:36px;height:700px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.notch{height:30px;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0;font-size:13px;font-weight:500}
+.view{flex:1;overflow-y:auto;padding:12px 20px 20px}
+.tabs{display:flex;border-top:1px solid var(--line)}
+.tabs button{flex:1;background:none;color:var(--mut);border-radius:0;font-size:13px;padding:8px 0}
+.tabs button.on{color:var(--pur);font-weight:700}
+.idcard{background:var(--pur);color:#fff;border-radius:20px;padding:18px;position:relative;overflow:hidden}
+.idcard::after{content:"";position:absolute;inset:auto -40px -60px auto;width:170px;height:170px;border-radius:50%;border:18px solid rgba(255,255,255,.08)}
+.idcard small{color:#d9c9ef;display:block;font-size:13px}
+.idcard b{font-size:20px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--okbg);color:var(--ok);font-weight:500}
+.h{font-size:15px;font-weight:700;margin:18px 0 8px}
+.stop{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;margin-bottom:8px;background:var(--card)}
+.stop .ic{width:40px;height:40px;border-radius:12px;background:var(--purbg);color:var(--pur);display:grid;place-items:center;flex:none}
+.stop .t{flex:1;font-size:14px;line-height:1.35}.stop .t span{color:var(--mut);font-size:13px}
+.stop button{min-height:36px;padding:0 14px;font-size:13px;background:var(--pur);color:#fff;border-radius:10px}
+.stop.done button{background:var(--okbg);color:var(--ok)}
+.big{width:100%;background:var(--pur);color:#fff;font-weight:700;font-size:16px;min-height:52px}
+.ghost{width:100%;background:none;color:var(--mut);margin-top:6px}
+.sheet{position:absolute;inset:auto 0 0 0;background:var(--card);border-radius:28px 28px 0 0;padding:16px 20px 22px;box-shadow:0 -20px 40px rgba(0,0,0,.25);transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:5}
+.sheet.open{transform:none}
+.scrim{position:absolute;inset:0;background:rgba(10,6,20,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:4}
+.scrim.open{opacity:1;pointer-events:auto}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.field{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.field em{font-style:normal;font-size:12px;color:var(--mut)}
+.sw{width:46px;height:28px;border-radius:99px;background:var(--line);position:relative;min-height:0;padding:0;flex:none}
+.sw::after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:right .2s}
+.sw.on{background:var(--pur)}.sw.on::after{right:21px}.sw.lock{opacity:.6;cursor:default}
+.center{text-align:center;padding-top:40px}
+.face{width:150px;height:150px;margin:20px auto;position:relative}
+.face svg{width:100%;height:100%}
+.ring{stroke-dasharray:440;stroke-dashoffset:440;animation:draw 1.3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.stamp{width:120px;height:120px;margin:10px auto 16px;border-radius:50%;border:4px solid var(--ok);color:var(--ok);display:grid;place-items:center;transform:rotate(-8deg);animation:stamp .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes stamp{from{transform:rotate(-8deg) scale(1.8);opacity:0}}
+.ref{font-family:ui-monospace,monospace;direction:ltr;display:inline-block;background:var(--purbg);padding:4px 10px;border-radius:8px;font-size:14px}
+.console{background:var(--card);border-radius:24px;padding:22px;box-shadow:0 24px 50px -24px rgba(20,10,40,.45);color:var(--ink)}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.chead b{font-size:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chips button{background:var(--bg);color:var(--ink);border:1px solid var(--line);min-height:40px;font-size:14px;padding:0 14px}
+.chips button.on{background:var(--pur);color:#fff;border-color:var(--pur)}
+.form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+label{font-size:13px;color:var(--mut);display:block}
+input{font:inherit;font-size:16px;width:100%;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:0 12px}
+.send{background:var(--or);color:#fff;font-weight:700}
+.tl{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tl li{font-size:13px;color:var(--mut);border-top:4px solid var(--line);padding-top:8px;transition:.3s}
+.tl li.on{color:var(--ink);border-color:var(--pur);font-weight:500}
+.tl li.ok{border-color:var(--ok);color:var(--ok)}
+.result{margin-top:18px;border:1px dashed var(--line);border-radius:18px;padding:16px;min-height:130px}
+.result.match{border:2px solid var(--ok);background:var(--okbg)}
+.result.no{border:2px solid var(--or);background:var(--orbg)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin-top:10px;font-size:14px}
+.kv span{color:var(--mut);display:block;font-size:12px}
+.bill{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.bill b{font-size:20px;color:var(--pur)}
+.journey{padding-top:96px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 20px}
+.track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.stn{background:var(--card);border-radius:18px;padding:16px;border:1px solid var(--line);position:relative}
+.stn .n{width:30px;height:30px;border-radius:50%;background:var(--purbg);color:var(--pur);display:grid;place-items:center;font-weight:700;font-size:14px}
+.stn.done{border-color:var(--ok)}.stn.done .n{background:var(--ok);color:#fff}
+.stn b{display:block;margin-top:8px}.stn small{color:var(--mut);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--pur);color:#fff;border-radius:18px;padding:16px 18px}
+.stat:nth-child(2){background:var(--or)}
+.stat span{display:block;font-size:13px;opacity:.85}.stat b{font-size:clamp(24px,3vw,32px);line-height:1.2}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fact{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line)}
+.fact h3{margin:0 0 6px;font-size:17px;color:var(--pur)}.fact p{margin:0;font-size:15px;color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:24px 16px 36px}
+.toast{position:absolute;top:40px;left:16px;right:16px;background:var(--ink);color:var(--card);border-radius:14px;padding:10px 14px;font-size:13px;transform:translateY(-140%);transition:transform .35s;z-index:6}
+.toast.show{transform:none}
+@media(max-width:900px){.stage{grid-template-columns:1fr;transform:translateY(24px)}.phone{max-width:400px;margin:0 auto;width:100%}.track{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:1fr}.journey{padding-top:64px}}
+@media(max-width:600px){.phone{padding:0;border-radius:28px;background:none;box-shadow:0 16px 40px -20px rgba(20,10,40,.6)}.screen{border-radius:28px;height:640px}.form{grid-template-columns:1fr}.tl{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr}.top .tag{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top band"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;width:100%">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M10 18l5 5 9-11" fill="none" stroke="#e8682c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>مسار</div>
+  <span class="tag">نموذج تجريبي ببيانات افتراضية</span>
+</div></header>
+
+<section class="hero band"><div class="wrap">
+  <h1>هوية الزائر بموافقة واحدة، وتحقق خلال ثوانٍ</h1>
+  <p class="lead">جرّب رحلة جيمس، سائح بريطاني في الرياض: يربط هويته مرة وحدة، وبعدها كل منشأة تطلب التحقق وهو يوافق ببصمة الوجه.</p>
+  <div class="stage">
+    <div class="phone"><div class="screen" id="screen">
+      <div class="notch"><span>9:41</span><span>مسار</span></div>
+      <div class="toast" id="toast"></div>
+      <div class="view" id="view"></div>
+      <nav class="tabs" id="tabs"></nav>
+      <div class="scrim" id="scrim"></div>
+      <div class="sheet" id="sheet"></div>
+    </div></div>
+
+    <div class="console">
+      <div class="chead"><b>لوحة المنشأة</b><span class="pill" id="cstate">متصل بمسار</span></div>
+      <div class="chips" id="chips"></div>
+      <div class="form">
+        <div><label for="bref">رقم الحجز أو الطلب</label><input id="bref"></div>
+        <div><label for="vname">اسم الزائر</label><input id="vname" value="James Carter" dir="ltr"></div>
+        <button class="send" id="send">إرسال طلب التحقق</button>
+      </div>
+      <ol class="tl" id="tl"><li>أُرسل الطلب</li><li>موافقة الزائر</li><li>التحقق من المصدر الرسمي</li><li>النتيجة</li></ol>
+      <div class="result" id="result"></div>
+      <div class="bill"><div>تحققات هذا الشهر: <b id="cnt">0</b></div><div>الفاتورة الشهرية: <b id="due">0.0</b> ريال</div><div style="color:var(--mut)">1.5 ريال لكل تحقق، والزائر مجانًا</div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band journey"><div class="wrap">
+  <h2>رحلة جيمس: 5 محطات بموافقة واحدة</h2>
+  <p class="sub">كل محطة كانت تحتاج تصوير الجواز وتعبئة نموذج. أكمل المحطات من الجوال أو من لوحة المنشأة.</p>
+  <div class="track" id="track"></div>
+  <div class="stats">
+    <div class="stat"><span>محطات مكتملة</span><b id="sDone">0 من 5</b></div>
+    <div class="stat"><span>وقت وفّره جيمس (تقديري)</span><b id="sTime">0 دقيقة</b></div>
+    <div class="stat"><span>ما دفعته المنشآت</span><b id="sCost">0.0 ريال</b></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap facts">
+  <div class="fact"><h3>من وين تجي البيانات؟</h3><p>من هوية الزائر الرقمية في أبشر وبيانات التأشيرة. مسار وسيط فقط، والمنشأة تستلم الحقول اللي وافق عليها الزائر بدون صورة جواز.</p></div>
+  <div class="fact"><h3>من يدفع؟</h3><p>المنشأة تدفع 1.5 ريال لكل تحقق في كل القطاعات، بفاتورة شهرية أو رصيد مسبق. الزائر يستخدم مسار مجانًا.</p></div>
+  <div class="fact"><h3>لو صار احتيال؟</h3><p>كل عملية لها رقم مرجعي وسجل موقّع: من طلب، ومتى، ووش وافق عليه الزائر. السجل يحدد المسؤول: الزائر أو المنشأة أو مسار.</p></div>
+</div></section>
+
+<footer>مسار · BD Case Study · برنامج Beyond Leadership — الأسماء والبيانات في هذا النموذج افتراضية.</footer>
+
+<script>
+{
+const IC={
+ hotel:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20V8l9-4 9 4v12M3 20h18M8 20v-5h8v5M8 10h2M14 10h2"/></svg>',
+ sim:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><rect x="10" y="11" width="5" height="6" rx="1"/></svg>',
+ car:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 16v-4l2-5h12l2 5v4zM4 16v2M20 16v2"/><circle cx="8" cy="13.5" r="1"/><circle cx="16" cy="13.5" r="1"/></svg>',
+ bank:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-5 9 5M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg>',
+ ticket:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 1 0-4V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>'
+};
+const P=[
+ {id:'hotel',name:'فندق النخيل · الرياض',short:'الفندق',act:'تسجيل الدخول',ic:'hotel',ref:'HTL-20417',req:['الاسم الكامل','صلاحية التأشيرة'],opt:['رقم الجواز','الجنسية']},
+ {id:'sim',name:'شركة الاتصالات',short:'شريحة الاتصال',act:'تفعيل الشريحة',ic:'sim',ref:'SIM-88302',req:['الاسم الكامل','رقم الجواز','صلاحية التأشيرة'],opt:['الجنسية']},
+ {id:'car',name:'تأجير السيارات · المطار',short:'تأجير السيارة',act:'استلام السيارة',ic:'car',ref:'CAR-55190',req:['الاسم الكامل','رقم الجواز','صلاحية التأشيرة'],opt:['الجنسية']},
+ {id:'bank',name:'محفظة رقمية',short:'المحفظة',act:'فتح محفظة',ic:'bank',ref:'KYC-31066',req:['الاسم الكامل','رقم الجواز','الجنسية','تاريخ الميلاد','صلاحية التأشيرة'],opt:[]},
+ {id:'ticket',name:'موسم الرياض',short:'الفعالية',act:'دخول الفعالية',ic:'ticket',ref:'EVT-70921',req:['الاسم الكامل'],opt:['الجنسية']}
+];
+const VAL={'الاسم الكامل':'James Carter','صلاحية التأشيرة':'سارية','رقم الجواز':'•••• 4821','الجنسية':'المملكة المتحدة','تاريخ الميلاد':'1988/04/12'};
+const $=id=>document.getElementById(id);
+const S={linked:false,tab:'home',sel:'hotel',done:{},log:[],consents:[],pending:null,busy:false,count:0};
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2400)}
+function closeSheet(){$('sheet').classList.remove('open');$('scrim').classList.remove('open')}
+function openSheet(html){$('sheet').innerHTML='<div class="grab"></div>'+html;$('sheet').classList.add('open');$('scrim').classList.add('open')}
+
+function renderTabs(){
+  $('tabs').innerHTML=S.linked?[['home','الرئيسية'],['consents','الموافقات'],['log','السجل']].map(([k,t])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}">${t}</button>`).join(''):'';
+}
+function renderView(){
+  const v=$('view');
+  if(!S.linked){
+    v.innerHTML=`<div class="center"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="var(--purbg)"/><rect x="30" y="22" width="36" height="52" rx="6" fill="var(--pur)"/><circle cx="48" cy="42" r="8" fill="#fff"/><path d="M36 62c3-7 21-7 24 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+      <h3 style="margin:14px 0 4px;font-size:22px">أهلًا بك في السعودية</h3>
+      <p style="color:var(--mut);font-size:15px;margin:0 0 26px">اربط هويتك الرقمية للزائر من أبشر مرة وحدة، وما تحتاج تصوّر جوازك مرة ثانية.</p>
+      <button class="big" id="link">ربط هوية الزائر من أبشر</button>
+      <p style="color:var(--mut);font-size:13px;margin-top:14px">ما نخزن صورة جوازك. أنت تختار وش تشارك ومع مين.</p></div>`;
+    return;
+  }
+  if(S.tab==='home'){
+    const n=Object.keys(S.done).length;
+    v.innerHTML=`<div class="idcard"><small>هوية الزائر الرقمية</small><b>James Carter</b>
+      <div class="row2"><div><small>الجنسية</small>المملكة المتحدة</div><div><small>رقم الجواز</small><span dir="ltr">•••• 4821</span></div><div><small>التأشيرة</small>سياحية</div><div><small>الحالة</small>داخل المملكة</div></div></div>
+      <div style="margin-top:10px"><span class="pill">● مرتبطة بأبشر وسارية</span></div>
+      <div class="h">محطات رحلتك (${n} من 5)</div>
+      ${P.map(p=>`<div class="stop ${S.done[p.id]?'done':''}"><div class="ic">${IC[p.ic]}</div><div class="t">${p.act}<br><span>${p.name}</span></div><button data-go="${p.id}">${S.done[p.id]?'تم ✓':'ابدأ'}</button></div>`).join('')}`;
+  } else if(S.tab==='consents'){
+    v.innerHTML=`<div class="h" style="margin-top:4px">من يقدر يتحقق منك</div>`+(S.consents.length?S.consents.map((c,i)=>`<div class="stop"><div class="ic">${IC[c.ic]}</div><div class="t">${c.name}<br><span>${c.fields.length} حقول · ينتهي بعد 7 أيام</span></div><button data-rev="${i}" style="background:var(--orbg);color:var(--or)">إلغاء</button></div>`).join(''):`<p style="color:var(--mut)">ما فيه موافقات فعّالة. أول ما توافق على طلب، يظهر هنا وتقدر تلغيه متى شئت.</p>`);
+  } else {
+    v.innerHTML=`<div class="h" style="margin-top:4px">سجل العمليات</div>`+(S.log.length?S.log.map(l=>`<div class="stop"><div class="ic">${IC[l.ic]}</div><div class="t">${l.name}<br><span>${l.ok?'متطابق':'مرفوض'} · <span class="ref">${l.ref}</span></span></div></div>`).join(''):`<p style="color:var(--mut)">ما فيه عمليات بعد.</p>`);
+  }
+}
+function renderChips(){
+  $('chips').innerHTML=P.map(p=>`<button data-p="${p.id}" class="${S.sel===p.id?'on':''}">${p.short}</button>`).join('');
+  const p=P.find(x=>x.id===S.sel);$('bref').value=p.ref;
+  $('send').disabled=!S.linked||S.busy;
+  $('send').textContent=S.linked?'إرسال طلب التحقق':'اربط الهوية من الجوال أولًا';
+}
+function setTL(k,ok){[...$('tl').children].forEach((li,i)=>{li.className=i<k?(ok===false&&i===k-1?'':'on'):'';if(ok&&i<k)li.className='ok'})}
+function renderResult(st){
+  const r=$('result');r.className='result';
+  if(!st){r.innerHTML=`<p style="color:var(--mut);margin:0">${S.linked?'اختر القطاع وأرسل الطلب. الزائر يستلم إشعار في جواله.':'بانتظار ربط الزائر لهويته.'}</p>`;return}
+  if(st.wait){r.innerHTML=`<b>${st.wait}</b><p style="color:var(--mut);margin:4px 0 0">${st.p.name} · رقم الحجز <span class="ref">${st.p.ref}</span></p>`;return}
+  if(st.ok){r.classList.add('match');r.innerHTML=`<b style="color:var(--ok);font-size:18px">✓ متطابق</b> · خلال ${st.sec} ثانية · <span class="ref">${st.ref}</span>
+    <div class="kv">${st.fields.map(f=>`<div><span>${f}</span>${VAL[f]}</div>`).join('')}</div>`}
+  else{r.classList.add('no');r.innerHTML=`<b style="color:var(--or);font-size:18px">رفض الزائر الطلب</b><p style="margin:4px 0 0;color:var(--mut)">ما تُحسب رسوم. اطلب من الزائر التحقق بالطريقة اليدوية.</p>`}
+}
+function renderJourney(){
+  const n=Object.keys(S.done).length;
+  $('track').innerHTML=P.map((p,i)=>`<div class="stn ${S.done[p.id]?'done':''}"><div class="n">${S.done[p.id]?'✓':i+1}</div><b>${p.short}</b><small>${S.done[p.id]?'تم بموافقة واحدة':'تصوير جواز ونموذج'}</small></div>`).join('');
+  $('sDone').textContent=n+' من 5';$('sTime').textContent=(n*20)+' دقيقة';$('sCost').textContent=(S.count*1.5).toFixed(1)+' ريال';
+  $('cnt').textContent=S.count;$('due').textContent=(S.count*1.5).toFixed(1);
+}
+function all(){renderTabs();renderView();renderChips();renderJourney()}
+
+function request(pid){
+  if(!S.linked||S.busy)return;
+  const p=P.find(x=>x.id===pid);S.sel=pid;S.busy=true;S.pending={p,opt:Object.fromEntries(p.opt.map(f=>[f,false])),t0:performance.now()};
+  renderChips();setTL(2);renderResult({wait:'بانتظار موافقة الزائر…',p});$('cstate').textContent='طلب قيد الانتظار';
+  openSheet(`<div style="display:flex;gap:12px;align-items:center"><div class="stop" style="border:0;padding:0;margin:0"><div class="ic">${IC[p.ic]}</div></div><div><b>${p.name}</b><div style="color:var(--mut);font-size:13px">يطلب التحقق من هويتك · ${p.act}</div></div></div>
+    <div style="margin-top:10px">${p.req.map(f=>`<div class="field"><div>${f}<br><em>مطلوب للخدمة</em></div><button class="sw on lock" aria-label="${f} مطلوب" disabled></button></div>`).join('')}
+    ${p.opt.map(f=>`<div class="field"><div>${f}<br><em>اختياري</em></div><button class="sw" data-opt="${f}" aria-pressed="false" aria-label="مشاركة ${f}"></button></div>`).join('')}</div>
+    <button class="big" id="approve" style="margin-top:16px">موافقة ببصمة الوجه</button><button class="ghost" id="deny">رفض</button>`);
+}
+function approve(){
+  const pd=S.pending;if(!pd)return;
+  openSheet(`<div class="center" style="padding-top:6px"><div class="face"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" fill="none" stroke="var(--line)" stroke-width="6"/><circle class="ring" cx="80" cy="80" r="70" fill="none" stroke="var(--pur)" stroke-width="6" stroke-linecap="round" transform="rotate(-90 80 80)"/><circle cx="62" cy="70" r="5" fill="var(--ink)"/><circle cx="98" cy="70" r="5" fill="var(--ink)"/><path d="M80 72v16h-6M64 104c8 8 24 8 32 0" stroke="var(--ink)" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div><b id="fstat">جارٍ التعرف على الوجه…</b></div>`);
+  setTimeout(()=>{const e=$('fstat');if(e)e.textContent='جارٍ التحقق من المصدر الرسمي…';setTL(3);renderResult({wait:'جارٍ التحقق من المصدر الرسمي…',p:pd.p})},1300);
+  setTimeout(()=>finish(true),2100);
+}
+function finish(ok){
+  const pd=S.pending;if(!pd)return;const p=pd.p;
+  const sec=((performance.now()-pd.t0)/1000).toFixed(1);
+  const ref='MSR-'+Math.floor(100000+Math.random()*899999);
+  const fields=p.req.concat(p.opt.filter(f=>pd.opt[f]));
+  S.log.unshift({name:p.name,ic:p.ic,ok,ref});
+  if(ok){S.done[p.id]=true;S.count++;S.consents=S.consents.filter(c=>c.id!==p.id);S.consents.unshift({id:p.id,name:p.name,ic:p.ic,fields});
+    openSheet(`<div class="center" style="padding-top:4px"><div class="stamp"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+      <b style="font-size:20px">تم التحقق خلال ${sec} ثانية</b><p style="color:var(--mut);margin:6px 0 4px">${p.act} جاهز. شاركت ${fields.length} حقول فقط.</p><span class="ref">${ref}</span><button class="big" id="okdone" style="margin-top:18px">تم</button></div>`);
+    setTL(4,true);renderResult({ok:true,sec,ref,fields});$('cstate').textContent='آخر نتيجة: متطابق';
+  } else {closeSheet();setTL(1,false);renderResult({ok:false});$('cstate').textContent='آخر نتيجة: مرفوض';toast('تم رفض الطلب، وما وصلت بياناتك للمنشأة')}
+  S.pending=null;S.busy=false;renderTabs();renderView();renderChips();renderJourney();
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.id==='link'){b.textContent='جارٍ الربط مع أبشر…';b.disabled=true;setTimeout(()=>{S.linked=true;all();renderResult();toast('تم ربط هويتك. ما يحتاج تصوّر جوازك بعد اليوم')},1100)}
+  else if(b.dataset.tab){S.tab=b.dataset.tab;renderTabs();renderView()}
+  else if(b.dataset.go){if(!S.done[b.dataset.go])request(b.dataset.go)}
+  else if(b.dataset.p){if(!S.busy){S.sel=b.dataset.p;renderChips();setTL(0);renderResult()}}
+  else if(b.id==='send')request(S.sel);
+  else if(b.dataset.opt){const f=b.dataset.opt,on=!S.pending.opt[f];S.pending.opt[f]=on;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
+  else if(b.id==='approve')approve();
+  else if(b.id==='deny')finish(false);
+  else if(b.id==='okdone'){closeSheet();const n=Object.keys(S.done).length;if(n===5)toast('أكملت رحلتك كاملة بموافقة واحدة لكل محطة')}
+  else if(b.dataset.rev){const c=S.consents.splice(+b.dataset.rev,1)[0];renderView();toast('ألغيت موافقة '+c.name)}
+});
+$('scrim').addEventListener('click',()=>{if(!S.pending)closeSheet()});
+all();renderResult();
+}
+</script>
+</body>
+</html>
